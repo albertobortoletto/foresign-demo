@@ -228,6 +228,13 @@ async function viewWard() {
   if (count("measure")) parts.push(`${count("measure")} to measure again`);
   const summaryLine = parts.length ? `${parts.join(", ")}.` : "No open alerts and no measurements due.";
 
+  // consecutive patients with the same status form one group: the order of the queue is the order of the groups
+  const groups = [];
+  w.patients.forEach((r) => {
+    const g = groups[groups.length - 1];
+    if (g && g.status === r.status) g.rows.push(r); else groups.push({ status: r.status, rows: [r] });
+  });
+
   main().innerHTML = `
     <div class="pagehead">
       <div><h1>Ward list</h1><p>${n} patients, most urgent first. ${esc(summaryLine)}</p></div>
@@ -235,15 +242,18 @@ async function viewWard() {
         <div class="seg" role="group" aria-labelledby="hz-l">${HZ.map((x) => `<button type="button" data-h="${x}" aria-pressed="${x === h}">${x} h</button>`).join("")}</div></div>
     </div>
     ${n === 0 ? `<div class="state"><h2>No patients on this ward</h2><p>Patients appear here when the hospital record lists them in this unit.</p></div>` : `
-    <div class="board" role="list" aria-label="Patients, most urgent first">
-      <div class="board-head cols" aria-hidden="true"><span>Bed</span><span>Patient</span><span>Status</span><span>Reason</span><span>Last measured</span><span>Risk within ${h} h</span></div>
-      ${w.patients.map((r, i) => wardRow(r, h, w.clock, i > 0 && w.patients[i - 1].status !== r.status)).join("")}
+    <div class="ledger">
+      <div class="ledger-head cols" aria-hidden="true"><span>Bed</span><span>Patient</span><span>Reason</span><span>Last measured</span><span>Risk within ${h} h</span></div>
+      ${groups.map((g, gi) => `<section class="group ${g.status}" aria-labelledby="g-${gi}">
+        <div class="group-h"><h2 id="g-${gi}">${STATUS[g.status]}</h2><span class="count">${g.rows.length === 1 ? "1 patient" : `${g.rows.length} patients`}</span></div>
+        <div role="list">${g.rows.map((r) => wardRow(r, h, w.clock)).join("")}</div>
+      </section>`).join("")}
     </div>`}
     <p class="footnote">Risk is the chance of an unplanned ICU return, cardiac arrest or death within ${h} h, from a Bayesian network with illustrative parameters. It is not a validated prediction. The ward's budget is ${w.budget} alerts per shift.</p>`;
   main().querySelectorAll("[data-h]").forEach((b) => (b.onclick = () => { S.horizon = +b.dataset.h; viewWard(); }));
 }
 
-function wardRow(r, h, clock, groupStart) {
+function wardRow(r, h, clock) {
   const d = driver(r, h);
   const p = r.p[String(h)];
   const href = r.status === "measure" ? `#/task/${r.id}` : `#/patient/${r.id}`;
@@ -259,13 +269,12 @@ function wardRow(r, h, clock, groupStart) {
     when = `<b>${fmtT(r.last_t)}</b>${ago(r.hours_since)}`;
   }
   const hist = [r.prior_af ? "prior AF" : "", r.diabetes ? "diabetes" : ""].filter(Boolean).join(", ");
-  return `<a class="row cols ${r.status}${groupStart ? " group-start" : ""}" role="listitem" href="${href}" aria-label="Bed ${esc(r.bed)}, ${STATUS[r.status]}. ${esc(d.main)}">
+  return `<a class="row cols ${r.status}" role="listitem" href="${href}" aria-label="Bed ${esc(r.bed)}, ${STATUS[r.status]}. ${esc(d.main)}. Risk within ${h} h ${pct(p)}">
     <span class="c-bed bed">${esc(r.bed)}</span>
     <span class="c-who who"><b>${esc(r.initials)}</b>, ${esc(r.age_band)}, day ${Math.floor(r.hours_since_icu / 24) + 1} after ICU<br>${esc(r.surgery)}${hist ? `, ${hist}` : ""}</span>
-    <span class="c-status">${chip(r.status)}</span>
     <span class="c-driver driver"><b>${esc(d.main)}</b><span class="sub">${esc(d.sub)}</span></span>
     <span class="c-when when">${when}</span>
-    <span class="c-risk risk"><b>${pct(p)}</b><span class="meter ${r.status}"><i style="width:${Math.min(100, p * 100 * 1.6).toFixed(1)}%"></i></span></span>
+    <span class="c-risk risk">${pct(p)}</span>
   </a>`;
 }
 
@@ -407,7 +416,7 @@ function vitalRow(p, k, opts = {}) {
     <div class="vhead">
       <div><div class="vname">${V(k).label} <span class="unit-s">${V(k).unit}</span></div>
       <div class="vlast">${fv(k, v.last)}<small>${lastM ? (lastM.source === "nurse" ? "entered at " : "at ") + fmtT(lastM.t) : "no value"}</small></div></div>
-      ${worry ? `<span class="vtag">${IC.alert}<span>Driving the risk</span></span>` : unsure ? `<span class="vtag unsure">Band too wide to call</span>` : ""}
+      ${worry ? `<span class="vtag">Driving the risk</span>` : unsure ? `<span class="vtag unsure">Band too wide to call</span>` : ""}
     </div>
     <svg class="chart" role="img" aria-label="${V(k).label}: last ${fv(k, v.last)} ${V(k).unit}, forecast ${fv(k, v.at["6"].mean)} at +6 h, 90% band ${fv(k, v.at["6"].lo)} to ${fv(k, v.at["6"].hi)}. Alert threshold ${t.text}."></svg>
     <table class="ftab"><thead><tr><th></th><th>Forecast</th><th>90% band</th><th class="r" title="Chance of reaching the alert threshold by then">Reaches ${t.text}</th></tr></thead><tbody>${rows}</tbody></table>

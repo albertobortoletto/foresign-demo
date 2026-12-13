@@ -1,0 +1,115 @@
+/* Hallmark tokens · theme: brand (Foresign) · scope: app */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1.2rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 40px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* paper and ink, tinted toward the brand navy (hue 255) */
+  --color-paper: oklch(98.4% 0.004 255);
+  --color-paper-2: oklch(95.9% 0.008 255);
+  --color-paper-3: oklch(92.6% 0.011 255);
+  --color-ink: oklch(23% 0.035 255);
+  --color-ink-2: oklch(39% 0.03 255);
+  --color-muted: oklch(50% 0.025 255);
+  --color-rule: oklch(86% 0.014 255);
+  --color-rule-soft: oklch(91.5% 0.01 255);
+
+  /* brand: navy is the accent (primary action, selection), teal the forecast, amber Measure again, crimson Alert now */
+  --color-accent: #12355B;
+  --color-accent-ink: oklch(98.4% 0.004 255);
+  --color-focus: oklch(42% 0.19 258);
+  --color-teal: #1B8A8F;
+  --color-amber: #E3A72F;
+  --color-alert: #B3262F;
+  --color-alert-ink: #8E1C24;
+  --color-alert-wash: oklch(95.5% 0.022 22);
+  --color-measure-ink: #6F4C05;
+  --color-measure-wash: oklch(96% 0.035 85);
+  --color-on-measure: #2B1E02;
+  --color-scrim: oklch(20% 0.03 255 / 0.45);
+  --color-error: var(--color-alert-ink); --color-success: oklch(50% 0.12 150);
+
+  /* the observation chart */
+  --color-zone-1: oklch(55% 0.17 22 / 0.05);
+  --color-zone-2: oklch(55% 0.17 22 / 0.095);
+  --color-zone-3: oklch(55% 0.17 22 / 0.16);
+  --color-zone-label: #9A3A40;
+  --color-band: oklch(57% 0.09 200 / 0.22);
+  --color-band-past: oklch(57% 0.09 200 / 0.1);
+  --color-grid: oklch(91.5% 0.01 255);
+  --color-future: oklch(33% 0.075 252 / 0.03);
+
+  --font-display: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+  --display-weight: 700;
+  --radius-card: 2px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.015em;
+  color-scheme: light;
+}
+
+/* dark: derived from the same hues, never inverted */
+:root[data-theme="dark"] {
+  --color-paper: oklch(17.5% 0.014 255);
+  --color-paper-2: oklch(21% 0.016 255);
+  --color-paper-3: oklch(24.5% 0.018 255);
+  --color-ink: oklch(93.5% 0.01 255);
+  --color-ink-2: oklch(80% 0.018 255);
+  --color-muted: oklch(68% 0.022 255);
+  --color-rule: oklch(32% 0.022 255);
+  --color-rule-soft: oklch(26% 0.018 255);
+  --color-accent: #A7C4E6;
+  --color-accent-ink: oklch(17.5% 0.014 255);
+  --color-focus: oklch(72% 0.16 255);
+  --color-teal: #4DB6BB;
+  --color-amber: #EDB84B;
+  --color-alert: #EE6F77;
+  --color-alert-ink: #FFB8BD;
+  --color-alert-wash: oklch(25% 0.05 20);
+  --color-measure-ink: #F5D48C;
+  --color-measure-wash: oklch(26% 0.045 85);
+  --color-zone-1: oklch(68% 0.15 20 / 0.07);
+  --color-zone-2: oklch(68% 0.15 20 / 0.12);
+  --color-zone-3: oklch(68% 0.15 20 / 0.19);
+  --color-zone-label: #F2A3A8;
+  --color-band: oklch(72% 0.09 200 / 0.26);
+  --color-band-past: oklch(72% 0.09 200 / 0.12);
+  --color-grid: oklch(26% 0.018 255);
+  --color-future: oklch(85% 0.04 255 / 0.04);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-paper: oklch(17.5% 0.014 255);
+    --color-paper-2: oklch(21% 0.016 255);
+    --color-paper-3: oklch(24.5% 0.018 255);
+    --color-ink: oklch(93.5% 0.01 255);
+    --color-ink-2: oklch(80% 0.018 255);
+    --color-muted: oklch(68% 0.022 255);
+    --color-rule: oklch(32% 0.022 255);
+    --color-rule-soft: oklch(26% 0.018 255);
+    --color-accent: #A7C4E6;
+    --color-accent-ink: oklch(17.5% 0.014 255);
+    --color-focus: oklch(72% 0.16 255);
+    --color-teal: #4DB6BB;
+    --color-amber: #EDB84B;
+    --color-alert: #EE6F77;
+    --color-alert-ink: #FFB8BD;
+    --color-alert-wash: oklch(25% 0.05 20);
+    --color-measure-ink: #F5D48C;
+    --color-measure-wash: oklch(26% 0.045 85);
+    --color-zone-1: oklch(68% 0.15 20 / 0.07);
+    --color-zone-2: oklch(68% 0.15 20 / 0.12);
+    --color-zone-3: oklch(68% 0.15 20 / 0.19);
+    --color-zone-label: #F2A3A8;
+    --color-band: oklch(72% 0.09 200 / 0.26);
+    --color-band-past: oklch(72% 0.09 200 / 0.12);
+    --color-grid: oklch(26% 0.018 255);
+    --color-future: oklch(85% 0.04 255 / 0.04);
+    color-scheme: dark;
+  }
+}
