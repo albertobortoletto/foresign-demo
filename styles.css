@@ -80,6 +80,7 @@ main { padding-block: var(--space-xl) var(--space-2xl); }
 /* ---------- ward list: a queue, grouped by what the nurse does next ---------- */
 .cols { display: grid; grid-template-columns: 64px minmax(220px, 1.2fr) minmax(260px, 2fr) 136px 96px; gap: var(--space-md); align-items: baseline; }
 .ledger-head { padding: var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--color-ink); font-size: var(--text-sm); color: var(--color-muted); }
+.ledger-head span { white-space: nowrap; }
 .ledger-head span:last-child { text-align: right; }
 .group + .group { margin-top: var(--space-lg); }
 .group-h { display: flex; align-items: baseline; gap: var(--space-sm); padding: var(--space-md) 0 var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
