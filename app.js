@@ -736,12 +736,12 @@ async function viewHandover() {
   const tally = `So far this shift: ${plural(hd.alerts_used, "alert", "alerts")} raised against a budget of ${hd.budget}, ${plural(n("call"), "call", "calls")} to the physician, ${plural(n("dismiss"), "alert", "alerts")} dismissed and ${plural(n("measure"), "set of measurements", "sets of measurements")} entered by hand.`;
 
   main().innerHTML = `
-    <div class="pagehead"><div><h1>Handover</h1><p>${hd.shift.name} ${hhmm(hd.shift.start)}–${hhmm(hd.shift.end)}, up to ${hhmm(hd.clock)}. Go through it with the incoming nurse.</p></div></div>
+    <div class="pagehead"><div><h1>Handover</h1><p>${hd.shift.name} ${hhmm(hd.shift.start)}–${hhmm(hd.shift.end)}, up to ${hhmm(hd.clock)}.</p></div></div>
     <p class="tally">${tally}</p>
     <section class="sheet" aria-labelledby="w-h"><h2 id="w-h">Patients to hand over</h2>
       ${watchRows ? `<div class="tablewrap"><table class="grid"><thead><tr><th>Bed</th><th>Status</th><th>What to know</th></tr></thead><tbody>${watchRows}</tbody></table></div>` : `<p class="empty">Every patient is on Continue. Nothing to hand over beyond the routine round.</p>`}
     </section>
-    <section class="sheet" aria-labelledby="l-h"><h2 id="l-h">Shift log <span>alerts, tasks, calls and dismissals, with reasons</span></h2>
+    <section class="sheet" aria-labelledby="l-h"><h2 id="l-h">Shift log</h2>
       ${rows ? `<div class="tablewrap"><table class="grid"><thead><tr><th>Time</th><th>Bed</th><th>Event</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="empty">Nothing logged yet this shift.</p>`}
     </section>`;
 }
