@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foresign Ward Board</title>
+<link rel="icon" href="img/foresign_icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#/ward" aria-label="Foresign, ward list"><span id="logo" aria-hidden="true"></span></a>
+    <div class="unit"><b id="ward-name">Cardiac surgery step-down unit</b><span id="shift-name">Morning shift 07:00–14:00</span></div>
+    <nav class="nav" aria-label="Screens">
+      <a href="#/ward" data-nav="ward">Ward list</a>
+      <a href="#/handover" data-nav="handover">Handover</a>
+    </nav>
+    <div class="budget" id="budget" aria-live="polite"></div>
+    <div class="clock"><b id="clock">--:--</b><span>Simulated time</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1"><p class="loading" style="padding:48px 0;font-size:1.1rem">Loading the forecasting engine (Python with numpy, running in your browser). The first visit takes about 10–20 seconds.</p></main>
+
+<footer class="notice">
+  <div class="wrap">
+    <p class="ntxt" role="note"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span><strong>Prototype on synthetic data.</strong> Not validated, not a medical device.</span></p>
+    <span class="nlinks"><button class="linkbtn" id="open-about" type="button">How it works</button><button class="linkbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button></span>
+    <div class="demo" id="demo" role="group" aria-label="Demo tool, not part of the product">
+      <span class="demo-label"><b>Demo tool</b><span>, not part of the product. Move the clock:</span></span>
+      <button type="button" data-adv="30">+30 min</button>
+      <button type="button" data-adv="60">+1 h</button>
+      <button type="button" data-adv="120">+2 h</button>
+      <button type="button" id="demo-reset">Reset</button>
+    </div>
+  </div>
+</footer>
+
+<dialog class="about" id="about" aria-labelledby="about-title">
+  <div class="about-h"><h2 id="about-title">How this prototype works</h2><button class="iconbtn" type="button" id="close-about">Close</button></div>
+  <div class="about-b" id="about-body"></div>
+</dialog>
+
+<div class="tip" id="tip" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
